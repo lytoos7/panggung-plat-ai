@@ -1,6 +1,6 @@
 ---
 name: panggung-plat-ai
-description: Buat video cerita dari plat ilustrasi hasil generate AI yang digerakkan kamera virtual, dalam format 9:16, 16:9, atau 1:1, dengan tokoh yang sesuai isi cerita, tipografi hook, chip fakta, subtitle karaoke, dan kartu debat, dirender lokal dari satu file HTML deterministik. Pakai skill ini saat user meminta video cerita bergaya ilustrasi sinematik datar, episode sejarah/nusantara/fakta dengan tokoh dari ceritanya sendiri, atau video kelas dokumenter (vertikal, lanskap, atau persegi) tanpa model video AI berbayar dan tanpa menggambar vektor tangan.
+description: Buat video cerita dari plat ilustrasi hasil generate AI yang digerakkan kamera virtual, dalam format 9:16, 16:9, atau 1:1, lengkap dengan menu pilihan genre cerita, pembuat judul viral, dan paket narasi siap tempel ke Google AI Studio. Pakai skill ini saat user meminta video cerita bergaya ilustrasi sinematik datar, episode sejarah/dokumenter/legenda/fakta dengan tokoh dari ceritanya sendiri, atau video kelas dokumenter (vertikal, lanskap, atau persegi) tanpa model video AI berbayar dan tanpa menggambar vektor tangan.
 ---
 
 # Panggung Plat AI
@@ -51,6 +51,43 @@ Tata letak per format:
 Prinsip ganti format: semua posisi elemen dinyatakan relatif terhadap panggung (persen), jadi satu komposisi diganti formatnya cukup dengan mengganti ukuran panggung, tabel ukuran teks, dan kata komposisi pada prompt plat. Logika ketukan tidak ditulis ulang.
 
 ## Alur produksi
+
+### 0. Pilihan cerita dan judul
+
+Skill ini dimulai dari pilihan, bukan langsung produksi.
+
+**Menu genre.** Bila pemakai belum menyebut topik, tawarkan pilihan genre berikut dan minta ia memilih satu (atau menyebut topik bebasnya sendiri). Jangan langsung membuat video sebelum genre atau topik dipilih.
+
+| Genre | Isi khas |
+| --- | --- |
+| Sejarah | Kerajaan, kekaisaran, kota hilang, harta karun, peristiwa besar |
+| Dokumenter alam dan sains | Fenomena ekstrem, rekor bumi, cuaca, luar angkasa, penemuan |
+| Legenda dan mitos | Cerita rakyat, makhluk legendaris, kutukan, tempat keramat |
+| Biografi tokoh | Raja, penemu, pahlawan, penjahat legendaris |
+| Hewan dan satwa liar | Kemampuan ekstrem, predator, hewan paling unik |
+| Misteri tak terpecahkan | Kasus hilang, kode rahasia, tempat terlarang |
+| Bencana terkenal | Letusan, gempa, kapal karam, kecelakaan bersejarah |
+| Perang dan kepahlawanan | Pertempuran, strategi gila, pengorbanan |
+| Budaya dan tradisi unik | Suku terpencil, ritual, festival ekstrem |
+| Teknologi dan penemuan | Mesin pertama, eksperimen nekat, yang mengubah dunia |
+
+**Pembuat judul.** Begitu genre dipilih, buat **10 pilihan judul** untuk genre itu, lalu minta pemakai memilih satu. Bila pemakai berkata "pilihkan", ambil judul terkuat menurut aturan ini:
+- Judul lahir dari klaim paling ekstrem yang BISA diverifikasi faktanya di langkah riset. Judul yang faktanya tidak terbukti wajib dibuang, semenarik apa pun bunyinya.
+- Celah penasaran: judul menjanjikan kejutan tanpa membocorkan putaran akhirnya.
+- Panjang 6 sampai 12 kata, bahasa percakapan, tanpa huruf kapital semua.
+- Angka hanya bila nyata (tahun, ukuran, jumlah), karena angka nyata menaikkan kepercayaan.
+- Tandai 3 judul rekomendasi terkuat dengan alasan satu baris tiap judul.
+
+Contoh pola untuk genre Dokumenter alam dan sains (pola judulnya yang ditiru, faktanya tetap wajib diverifikasi per topik):
+- "Katak Ini Membeku Jadi Es, Lalu Hidup Lagi di Musim Semi"
+- "Sungai Ini Mendidih dan Membunuh Apa Pun yang Masuk"
+- "Pohon Ini Sudah Hidup 5.000 Tahun dan Masih Tumbuh"
+- "Di Tempat Ini, Hujan Tidak Turun Selama Ratusan Tahun"
+- "Hewan Ini Tidak Bisa Mati Karena Tua"
+
+**Lewati menu bila topik sudah jelas.** Bila pemakai datang dengan topik atau judul sendiri, jangan tawarkan menu; langsung ke langkah 1 dan perlakukan topiknya sebagai pilihan final.
+
+Setelah judul dipilih, alur berlanjut seperti biasa: riset memverifikasi judul itu (bila tidak terbukti, kembali ke daftar judul dan pilih cadangan), naskah ditulis, dan paket narasi `narasi.md` dihasilkan agar pemakai bisa memasukkan narasinya secara manual di Google AI Studio.
 
 ### 1. Riset dan naskah
 - Verifikasi fakta dari minimal dua sumber yang bisa dicek (jurnal, ensiklopedia, media tepercaya). Klaim dari satu sumber lokal yang lemah jangan dipakai.

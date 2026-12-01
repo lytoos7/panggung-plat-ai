@@ -20,11 +20,12 @@ Hasil video AI yang terlihat mahal hampir tidak pernah digambar dengan kode. Vis
 
 Skill ini membakukan metode itu menjadi alur yang bisa diulang:
 
-1. Riset fakta terverifikasi dan naskah berstruktur viral (klaim ekstrem di 3 detik pertama, tangga penasaran, pertanyaan debat di akhir), lalu susun paket narasi `narasi.md`: Style Instructions induk siap tempel ke Google AI Studio plus segmen per kalimat dengan catatan gaya, angka dieja kata, dan kata tekanan berhuruf besar.
-2. Generate aset: satu aset karakter sebagai acuan konsistensi, lalu plat adegan vertikal per segmen. Tokoh selalu sesuai isi cerita, tidak ada presenter generik.
-3. Potong tokoh dengan U²-Net bila perlu tampil di atas plat lain, dengan aturan anti tokoh ganda.
-4. Susun satu komposisi HTML deterministik `renderFrame(t)`: plat digerakkan tabel kunci kamera, scrim keterbacaan, partikel deterministik, hook banting kata per kata, chip fakta yang lebarnya mengikuti teks, tipografi uraian istilah, subtitle karaoke (teks naskah, waktu narasi), dan kartu debat bermerek akun tayang.
-5. Tangkap bingkai demi bingkai dengan Puppeteer (JPG q88, bisa dilanjutkan), rakit ke 1080x1920, normalisasi audio ke −14 LUFS / TP −1,5 dBTP, QC bingkai diam di setiap ketukan, lalu hapus folder frames.
+1. Pilihan cerita: pemakai memilih genre dari menu (sejarah, dokumenter alam dan sains, legenda, biografi tokoh, hewan, misteri, bencana, perang, budaya, teknologi, atau topik bebas), lalu skill membuatkan 10 pilihan judul viral untuk genre itu dan pemakai memilih satu.
+2. Riset fakta terverifikasi dan naskah berstruktur viral (klaim ekstrem di 3 detik pertama, tangga penasaran, pertanyaan debat di akhir), lalu susun paket narasi `narasi.md`: Style Instructions induk siap tempel ke Google AI Studio plus segmen per kalimat dengan catatan gaya, angka dieja kata, dan kata tekanan berhuruf besar.
+3. Generate aset: satu aset karakter sebagai acuan konsistensi, lalu plat adegan per segmen sesuai format yang dipilih. Tokoh selalu sesuai isi cerita, tidak ada presenter generik.
+4. Potong tokoh dengan U²-Net bila perlu tampil di atas plat lain, dengan aturan anti tokoh ganda.
+5. Susun satu komposisi HTML deterministik `renderFrame(t)`: plat digerakkan tabel kunci kamera, scrim keterbacaan, partikel deterministik, hook banting kata per kata, chip fakta yang lebarnya mengikuti teks, tipografi uraian istilah, subtitle karaoke (teks naskah, waktu narasi), dan kartu debat bermerek akun tayang.
+6. Tangkap bingkai demi bingkai dengan Puppeteer (JPG q88, bisa dilanjutkan), rakit ke ukuran keluaran formatnya, normalisasi audio ke −14 LUFS / TP −1,5 dBTP, QC bingkai diam di setiap ketukan, lalu hapus folder frames.
 
 Aturan kerasnya lahir dari kegagalan nyata: tokoh digambar tangan dengan kode vektor ditolak mentah-mentah oleh penonton pertama skill ini, tokoh 3D juga ditolak, dan teks yang meluber dari pilnya serta merek akun yang tertukar semuanya pernah terjadi. Semuanya kini tertulis sebagai larangan di SKILL.md.
 
