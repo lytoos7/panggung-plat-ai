@@ -46,7 +46,7 @@ Tata letak per format:
 
 - **9:16**: seperti contoh acuan. Wordmark tengah atas, hook tengah atas, subtitle bawah tengah, kartu debat di tengah.
 - **16:9**: wordmark di kiri atas. Hook maksimal 2 baris, rata kiri di sepertiga kiri atas atau tengah atas; pilih satu dan konsisten sepanjang episode. Tipografi uraian menempati sepertiga kiri dan subjek plat di kanan, jadi minta itu sejak prompt ("main subject on the right third of the frame"). Subtitle bawah tengah dengan lebar 62%, jangan melebar sampai tepi layar. Kartu debat di tengah, lebar maksimal 560 px.
-- **1:1**: mengikuti 9:16, dengan jarak subtitle dari tepi bawah diperkecil karena ruang vertikal lebih sempit.
+- **1:1**: mengikuti 9:16, dengan jarak subtitle dari tepi bawah diperkecil karena ruang vertikal lebih sempit. Perhatian potongan persegi: plat potret yang dipotong menjadi persegi menaikkan subjek ke zona hook, dan wajah tokoh bisa tertutup teks hook. Perbaikannya bukan mengecilkan tokoh, melainkan menurunkan jendela plat pada adegan itu dengan `object-position` per elemen plat (misalnya `50% 30%` pada plat sungai episode contoh), bukan global, agar adegan lain yang komposisinya sudah pas tidak ikut bergeser. QC bingkai hook wajib memeriksa wajah subjek terlihat utuh.
 
 Prinsip ganti format: semua posisi elemen dinyatakan relatif terhadap panggung (persen), jadi satu komposisi diganti formatnya cukup dengan mengganti ukuran panggung, tabel ukuran teks, dan kata komposisi pada prompt plat. Logika ketukan tidak ditulis ulang.
 
