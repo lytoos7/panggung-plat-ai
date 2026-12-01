@@ -1,6 +1,6 @@
 ---
 name: panggung-plat-ai
-description: Buat video cerita dari plat ilustrasi hasil generate AI yang digerakkan kamera virtual, dalam format 9:16, 16:9, atau 1:1, lengkap dengan menu pilihan genre cerita, pembuat judul viral, dan paket narasi siap tempel ke Google AI Studio. Pakai skill ini saat user meminta video cerita bergaya ilustrasi sinematik datar, episode sejarah/dokumenter/legenda/fakta dengan tokoh dari ceritanya sendiri, atau video kelas dokumenter (vertikal, lanskap, atau persegi) tanpa model video AI berbayar dan tanpa menggambar vektor tangan.
+description: Buat video cerita dari plat ilustrasi hasil generate AI yang digerakkan kamera virtual, lengkap dengan pilihan genre cerita, pilihan bahasa narasi (Indonesia, Inggris, Melayu), pilihan format (9:16, 16:9, 1:1) yang ditanyakan sebelum produksi, pembuat judul viral, dan paket narasi siap tempel ke Google AI Studio. Pakai skill ini saat user meminta video cerita bergaya ilustrasi sinematik datar, episode sejarah/dokumenter/legenda/fakta dengan tokoh dari ceritanya sendiri, atau video kelas dokumenter (vertikal, lanskap, atau persegi) tanpa model video AI berbayar dan tanpa menggambar vektor tangan.
 ---
 
 # Panggung Plat AI
@@ -24,7 +24,7 @@ Bedakan dari jalur lain:
 
 ## Format dan tata letak
 
-Metode ini tidak terikat satu rasio. Yang berubah antar format hanyalah ukuran panggung, kata komposisi pada prompt plat, dan tata letak teks. Resep kamera, ketukan visual, dan audio sama persis.
+Format dipilih pemakai di Langkah 0 sebelum produksi dimulai; bagian ini adalah tabel acuannya. Metode ini tidak terikat satu rasio. Yang berubah antar format hanyalah ukuran panggung, kata komposisi pada prompt plat, dan tata letak teks. Resep kamera, ketukan visual, dan audio sama persis.
 
 | Format | Panggung | Keluaran | Kata prompt plat | Untuk |
 | --- | --- | --- | --- | --- |
@@ -52,11 +52,11 @@ Prinsip ganti format: semua posisi elemen dinyatakan relatif terhadap panggung (
 
 ## Alur produksi
 
-### 0. Pilihan cerita dan judul
+### 0. Pilihan produksi: genre, bahasa, dan format
 
-Skill ini dimulai dari pilihan, bukan langsung produksi.
+Skill ini dimulai dari pilihan, bukan langsung produksi. Ada **tiga pilihan yang ditanyakan di awal, dalam satu kali tanya**: genre cerita, bahasa narasi, dan format video. Jangan langsung membuat video sebelum ketiganya jelas. Bila pemakai sudah menyebut salah satunya, jangan tanyakan lagi yang itu; tanyakan hanya yang belum disebut.
 
-**Menu genre.** Bila pemakai belum menyebut topik, tawarkan pilihan genre berikut dan minta ia memilih satu (atau menyebut topik bebasnya sendiri). Jangan langsung membuat video sebelum genre atau topik dipilih.
+**Menu genre.** Bila pemakai belum menyebut topik, tawarkan pilihan genre berikut dan minta ia memilih satu (atau menyebut topik bebasnya sendiri).
 
 | Genre | Isi khas |
 | --- | --- |
@@ -71,7 +71,7 @@ Skill ini dimulai dari pilihan, bukan langsung produksi.
 | Budaya dan tradisi unik | Suku terpencil, ritual, festival ekstrem |
 | Teknologi dan penemuan | Mesin pertama, eksperimen nekat, yang mengubah dunia |
 
-**Pembuat judul.** Begitu genre dipilih, buat **10 pilihan judul** untuk genre itu, lalu minta pemakai memilih satu. Bila pemakai berkata "pilihkan", ambil judul terkuat menurut aturan ini:
+**Pembuat judul.** Begitu genre dipilih, buat **10 pilihan judul** untuk genre itu, ditulis dalam bahasa narasi yang dipilih, lalu minta pemakai memilih satu. Bila pemakai berkata "pilihkan", ambil judul terkuat menurut aturan ini:
 - Judul lahir dari klaim paling ekstrem yang BISA diverifikasi faktanya di langkah riset. Judul yang faktanya tidak terbukti wajib dibuang, semenarik apa pun bunyinya.
 - Celah penasaran: judul menjanjikan kejutan tanpa membocorkan putaran akhirnya.
 - Panjang 6 sampai 12 kata, bahasa percakapan, tanpa huruf kapital semua.
@@ -85,9 +85,21 @@ Contoh pola untuk genre Dokumenter alam dan sains (pola judulnya yang ditiru, fa
 - "Di Tempat Ini, Hujan Tidak Turun Selama Ratusan Tahun"
 - "Hewan Ini Tidak Bisa Mati Karena Tua"
 
-**Lewati menu bila topik sudah jelas.** Bila pemakai datang dengan topik atau judul sendiri, jangan tawarkan menu; langsung ke langkah 1 dan perlakukan topiknya sebagai pilihan final.
+**Menu bahasa narasi.** Pemakai memilih satu dari tiga bahasa. Bahasa ini menentukan bahasa judul, naskah, Style Instructions, dan subtitle sekaligus.
 
-Setelah judul dipilih, alur berlanjut seperti biasa: riset memverifikasi judul itu (bila tidak terbukti, kembali ke daftar judul dan pilih cadangan), naskah ditulis, dan paket narasi `narasi.md` dihasilkan agar pemakai bisa memasukkan narasinya secara manual di Google AI Studio.
+| Bahasa | Untuk | Catatan |
+| --- | --- | --- |
+| Indonesia | Penonton Indonesia | Ejaan angka: "seribu lima ratus delapan" |
+| Inggris (English) | Penonton internasional | Ejaan angka: "one thousand five hundred eight" |
+| Melayu (Malaysia) | Penonton Malaysia | Bahasa Melayu baku Malaysia, bukan Indonesia; ejaan angka memakai "lapan": "seribu lima ratus lapan" |
+
+Setiap bahasa punya blok Style Instructions bakunya sendiri di langkah 2. Jangan menerjemahkan blok Indonesia kata per kata untuk bahasa lain; pakai blok baku bahasa itu, karena arahan logat dan sebutannya berbeda.
+
+**Menu format.** Pemakai memilih satu format sebelum produksi dimulai: **9:16** (Reels, Shorts, TikTok), **16:9** (YouTube panjang, Facebook lanskap), atau **1:1** (feed Instagram/Facebook). Acuan ukuran panggung dan tata letaknya ada di bagian Format dan tata letak. Bila pemakai menyebut platform tujuannya, format yang cocok boleh langsung dipakai dan cukup dikonfirmasi, tidak perlu ditanyakan ulang.
+
+**Lewati yang sudah jelas.** Bila pemakai datang dengan topik, bahasa, atau format yang sudah disebut, jangan tawarkan menu untuk yang sudah jelas itu. Nilai bawaan bila pemakai tidak menjawab: bahasa Indonesia dan format 9:16. Genre atau topik tidak punya nilai bawaan; wajib dipilih atau disebut pemakai.
+
+Setelah judul dipilih, alur berlanjut seperti biasa: riset memverifikasi judul itu (bila tidak terbukti, kembali ke daftar judul dan pilih cadangan), naskah ditulis dalam bahasa terpilih, dan paket narasi `narasi.md` dihasilkan agar pemakai bisa memasukkan narasinya secara manual di Google AI Studio.
 
 ### 1. Riset dan naskah
 - Verifikasi fakta dari minimal dua sumber yang bisa dicek (jurnal, ensiklopedia, media tepercaya). Klaim dari satu sumber lokal yang lemah jangan dipakai.
@@ -99,16 +111,42 @@ Setelah judul dipilih, alur berlanjut seperti biasa: riset memverifikasi judul i
 
 Skill ini tidak berhenti di naskah. Setiap episode WAJIB menghasilkan satu berkas paket narasi `narasi.md` yang siap ditempel ke Google AI Studio (Gemini Speech) atau alat TTS sejenis, tanpa penyuntingan tambahan. Isinya dua bagian:
 
-**A. Style Instructions induk.** Satu blok teks yang ditempel apa adanya ke kolom Style instructions di AI Studio dan berlaku untuk semua segmen episode itu. Blok baku (sesuaikan nama suara di baris pertama):
+**A. Style Instructions induk.** Satu blok teks yang ditempel apa adanya ke kolom Style instructions di AI Studio dan berlaku untuk semua segmen episode itu. Blok baku tersedia dalam tiga bahasa; pakai yang sesuai bahasa narasi terpilih di Langkah 0 dan sesuaikan nama suara di baris pertamanya.
+
+Blok Indonesia:
 
 ```
-Kamu adalah narator dokumenter sejarah berbahasa Indonesia dengan suara Charon.
+Kamu adalah narator dokumenter berbahasa Indonesia dengan suara Charon.
 Bacakan teks dengan logat Indonesia yang penuh dan jelas, tanpa aksen atau lilt Inggris sama sekali.
 Suara tegas, jernih, dan penuh tenaga dari awal sampai akhir. DILARANG berbisik, mendesah, atau melemah di bagian mana pun.
 Tempo sedang cenderung cepat, tanpa jeda mati. Beri tekanan pada kata yang ditulis HURUF BESAR.
 Alur emosi mengikuti struktur cerita: kalimat pertama dihantam penuh tenaga, ketegangan naik bertahap, klimaks di puncak paling keras, dan pertanyaan penutup disampaikan hangat mengundang jawaban.
 Baca semua angka dan tahun persis seperti tertulis, karena sudah dieja dengan kata.
 Ucapkan nama asing dan nama tempat dengan pelafalan Indonesia yang wajar.
+```
+
+Blok Inggris (English):
+
+```
+You are an English-language documentary narrator with the voice Charon.
+Read the text in clear, natural documentary English with confident delivery.
+Keep your voice strong, clear, and full of energy from start to finish. NEVER whisper, sigh, or fade out anywhere.
+Use a medium-fast pace with no dead air. Stress the words written in CAPITAL LETTERS.
+Follow the emotional arc of the story: hit the first sentence with full power, build tension step by step, peak at the climax, and deliver the closing question warmly, inviting an answer.
+Read all numbers and years exactly as written, because they are spelled out in words.
+Pronounce foreign names and place names naturally for an English-speaking audience.
+```
+
+Blok Melayu (Malaysia):
+
+```
+Anda ialah pencerita dokumentari berbahasa Melayu dengan suara Charon.
+Bacakan teks dalam Bahasa Melayu baku Malaysia yang jelas dan penuh, tanpa logat Indonesia dan tanpa aksen Inggeris.
+Suara tegas, jelas, dan bertenaga dari awal hingga akhir. DILARANG berbisik, mendesah, atau melemah di mana-mana bahagian.
+Tempo sederhana cenderung pantas, tanpa jeda mati. Beri tekanan pada perkataan yang ditulis dengan HURUF BESAR.
+Ikut alur emosi cerita: ayat pertama dihentak dengan penuh tenaga, ketegangan naik berperingkat, klimaks paling kuat, dan soalan penutup disampaikan dengan mesra untuk mengundang jawapan.
+Baca semua nombor dan tahun tepat seperti tertulis, kerana sudah dieja dengan perkataan.
+Sebut nama asing dan nama tempat dengan sebutan Melayu yang wajar.
 ```
 
 Aturan blok induk:

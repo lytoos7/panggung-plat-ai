@@ -20,7 +20,7 @@ Hasil video AI yang terlihat mahal hampir tidak pernah digambar dengan kode. Vis
 
 Skill ini membakukan metode itu menjadi alur yang bisa diulang:
 
-1. Pilihan cerita: pemakai memilih genre dari menu (sejarah, dokumenter alam dan sains, legenda, biografi tokoh, hewan, misteri, bencana, perang, budaya, teknologi, atau topik bebas), lalu skill membuatkan 10 pilihan judul viral untuk genre itu dan pemakai memilih satu.
+1. Pilihan produksi, ditanyakan di awal dalam satu kali tanya: genre cerita (sejarah, dokumenter alam dan sains, legenda, biografi tokoh, hewan, misteri, bencana, perang, budaya, teknologi, atau topik bebas), bahasa narasi (Indonesia, Inggris, atau Melayu Malaysia), dan format (9:16, 16:9, atau 1:1). Setelah genre dipilih, skill membuatkan 10 pilihan judul viral dalam bahasa terpilih dan pemakai memilih satu.
 2. Riset fakta terverifikasi dan naskah berstruktur viral (klaim ekstrem di 3 detik pertama, tangga penasaran, pertanyaan debat di akhir), lalu susun paket narasi `narasi.md`: Style Instructions induk siap tempel ke Google AI Studio plus segmen per kalimat dengan catatan gaya, angka dieja kata, dan kata tekanan berhuruf besar.
 3. Generate aset: satu aset karakter sebagai acuan konsistensi, lalu plat adegan per segmen sesuai format yang dipilih. Tokoh selalu sesuai isi cerita, tidak ada presenter generik.
 4. Potong tokoh dengan U²-Net bila perlu tampil di atas plat lain, dengan aturan anti tokoh ganda.
