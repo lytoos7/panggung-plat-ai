@@ -33,6 +33,7 @@ Aturan kerasnya lahir dari kegagalan nyata: tokoh digambar tangan dengan kode ve
 - `SKILL.md` — skill lengkapnya (format SKILL.md: salin folder ini ke direktori skills agen AI kamu, misalnya `~/.claude/skills/` atau folder custom skills, lalu agen akan memakainya saat kamu meminta video cerita vertikal).
 - `contoh/` — satu episode utuh yang lolos penilaian: komposisi `index.html`, skrip tangkap `capture.cjs`, aset plat dan potongan tokoh, fon, dan `subtitles.json`.
 - `pratinjau.mp4` — hasil akhir episode contoh pada kualitas pratinjau (720x1280). Versi produksinya dirender pada 1080x1920.
+- `pratinjau-16x9.mp4` — episode yang sama dirender ulang dalam format 16:9 (pratinjau 1280x720, produksi 1920x1080), sebagai bukti format lanskap: plat digenerate ulang lanskap dengan subjek di kanan, tata letak mengikuti tabel format di SKILL.md.
 
 Episode contoh: **Sultan Indragiri** untuk seri Nusantara Untold. Narasi pada contoh memakai TTS lokal untuk keperluan demo; produksi memakai suara final seri masing-masing sesuai aturan di SKILL.md.
 
