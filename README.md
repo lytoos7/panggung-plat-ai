@@ -68,9 +68,9 @@ Kebutuhan: Node.js dengan Puppeteer + Chrome lokal, FFmpeg, dan fon pada folder 
 
 ## Tentang pembuat
 
-<img src="foto-pembuat.jpg" width="150" alt="Charly Handani">
+<img src="foto-pembuat.jpg" width="150" alt="Lytoos">
 
-Skill ini dibuat dan dipakai harian oleh **Charly Handani (Lytoos)**, kreator seri video cerita Nusantara Untold (YouTube), Sejarah Dunia (Page Lytoos), dan Tahukah Kamu? (Facebook dan Instagram). Setiap aturan keras di dalamnya lahir dari kegagalan produksi nyata yang sudah dibayar dengan episode yang ditolak penonton pertamanya, yaitu pembuatnya sendiri.
+Skill ini dibuat dan dipakai harian oleh **Lytoos**, kreator seri video cerita Nusantara Untold (YouTube), Sejarah Dunia (Page Lytoos), dan Tahukah Kamu? (Facebook dan Instagram). Setiap aturan keras di dalamnya lahir dari kegagalan produksi nyata yang sudah dibayar dengan episode yang ditolak penonton pertamanya, yaitu pembuatnya sendiri.
 
 ## Lisensi
 
