@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Nusantara Untold - Sultan Indragiri (Plat AI)</title>
+<style>
+  @font-face { font-family: 'Montserrat'; src: url('./fonts/montserrat-800.woff2') format('woff2'); font-weight: 800; }
+  @font-face { font-family: 'Montserrat'; src: url('./fonts/montserrat-900.woff2') format('woff2'); font-weight: 900; }
+  @font-face { font-family: 'Inter'; src: url('./fonts/inter-600.woff2') format('woff2'); font-weight: 600; }
+  @font-face { font-family: 'Inter'; src: url('./fonts/inter-700.woff2') format('woff2'); font-weight: 700; }
+  @font-face { font-family: 'Inter'; src: url('./fonts/inter-800.woff2') format('woff2'); font-weight: 800; }
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #0c1a26; width: 540px; height: 960px; font-family: 'Inter', sans-serif; }
+  .plate { position: fixed; inset: 0; width: 540px; height: 960px; object-fit: cover; will-change: transform, opacity; }
+  #plateIstana { z-index: 1; opacity: 0; }
+  #plateSungai { z-index: 0; }
+  .scrim { position: fixed; left: 0; width: 540px; z-index: 2; pointer-events: none; }
+  #scrimTop { top: 0; height: 340px; background: linear-gradient(180deg, rgba(4,8,14,0.52), rgba(4,8,14,0)); }
+  #scrimBot { bottom: 0; height: 300px; background: linear-gradient(0deg, rgba(4,8,14,0.55), rgba(4,8,14,0)); }
+  #fx { position: fixed; inset: 0; z-index: 3; }
+  #dimmer { position: fixed; inset: 0; background: rgba(5,8,14,0.62); z-index: 4; opacity: 0; }
+  #sultanWrap { position: fixed; right: 2px; bottom: 104px; height: 505px; z-index: 5; opacity: 0; }
+  #sultanWrap img { height: 100%; display: block; }
+  #sultanShadow { position: absolute; left: 50%; bottom: -8px; width: 190px; height: 26px; transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0.5), rgba(0,0,0,0) 70%); }
+  .ov { position: fixed; z-index: 6; }
+  #wordmark { top: 30px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 11px;
+    color: #fff; font-weight: 800; font-size: 18.5px; letter-spacing: 3px; white-space: nowrap; }
+  #wordmark .mark { width: 15px; height: 15px; background: #ffd94d; border-radius: 4px; transform: rotate(45deg); }
+  #wordmark .thin { color: #ffd94d; }
+  #hook { top: 108px; left: 0; width: 540px; text-align: center; font-family: 'Montserrat'; font-weight: 900;
+    color: #fff; font-size: 59px; line-height: 1.06; letter-spacing: 0.5px;
+    text-shadow: 0 4px 0 rgba(6,8,14,0.65), 0 14px 34px rgba(0,0,0,0.6); }
+  #hook .row { display: block; }
+  #hook .gold { color: #ffd94d; }
+  #hook .bar { display: inline-block; background: #ffd94d; color: #231303; padding: 0 16px; border-radius: 10px;
+    text-shadow: none; box-shadow: 0 10px 26px rgba(255,217,77,0.35); }
+  #chip { top: 100px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 9px;
+    background: rgba(10,14,24,0.85); color: #fff; font-weight: 700; font-size: 18.5px; letter-spacing: 1.6px;
+    padding: 10px 20px; border-radius: 999px; border: 1.5px solid rgba(255,217,77,0.8); white-space: nowrap; opacity: 0; }
+  #chip .dot { width: 9px; height: 9px; border-radius: 50%; background: #ffd94d; }
+  #nameBreak { top: 158px; left: 34px; width: 400px; text-align: left; opacity: 0; }
+  #nameBreak .w { font-family: 'Montserrat'; font-weight: 900; font-size: 80px; color: #fff; line-height: 1.02;
+    text-shadow: 0 5px 0 rgba(6,8,14,0.6), 0 16px 36px rgba(0,0,0,0.65); }
+  #nameBreak .gold { color: #ffd94d; }
+  #nameBreak .mean { color: #ffe9a8; font-weight: 700; font-size: 19.5px; letter-spacing: 2.4px; margin-top: 2px; }
+  #nameBreak .plus { font-family: 'Montserrat'; font-weight: 900; font-size: 42px; color: #ffd94d; line-height: 1.1; }
+  #nameBreak .final { margin-top: 15px; display: inline-block; background: #ffd94d; color: #231303; font-family: 'Montserrat';
+    font-weight: 900; font-size: 21.5px; letter-spacing: 0.6px; padding: 8px 18px; border-radius: 12px; line-height: 1.3;
+    box-shadow: 0 12px 30px rgba(255,217,77,0.35); }
+  #subs { bottom: 44px; left: 50%; transform: translateX(-50%); width: 448px; background: rgba(7,10,17,0.82);
+    border: 1px solid rgba(255,255,255,0.15); border-radius: 15px; padding: 13px 18px; color: #fff;
+    font-size: 24.5px; font-weight: 600; line-height: 1.34; text-align: center; min-height: 33px; }
+  #subs .cur { color: #ffd94d; font-weight: 800; }
+  #subs .todo { opacity: 0; }
+  #debate { top: 276px; left: 50%; transform: translateX(-50%); width: 424px; background: rgba(9,13,22,0.92);
+    border: 2.5px solid #ffd94d; border-radius: 24px; padding: 30px 26px 26px; text-align: center; color: #fff; opacity: 0;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.55); }
+  #debate .kicker { color: #ffd94d; font-weight: 800; font-size: 16px; letter-spacing: 3.4px; }
+  #debate .q { font-family: 'Montserrat'; font-weight: 800; font-size: 30px; line-height: 1.27; margin-top: 14px; }
+  #debate .cta { margin-top: 16px; font-size: 19.5px; font-weight: 600; opacity: 0.92; }
+  #debate .brand { margin-top: 18px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.16);
+    font-weight: 800; font-size: 14.5px; letter-spacing: 3px; color: #ffd94d; }
+</style>
+</head>
+<body>
+<img class="plate" id="plateSungai" src="./assets/sungai.jpg" alt="">
+<img class="plate" id="plateIstana" src="./assets/istana.jpg" alt="">
+<div class="scrim" id="scrimTop"></div>
+<div class="scrim" id="scrimBot"></div>
+<canvas id="fx" width="540" height="960"></canvas>
+<div id="dimmer"></div>
+<div id="sultanWrap"><img src="./assets/sultan-cut.png" alt=""><div id="sultanShadow"></div></div>
+
+<div class="ov" id="wordmark"><span class="mark"></span>NUSANTARA&nbsp;<span class="thin">UNTOLD</span></div>
+<div class="ov" id="chip"><span class="dot"></span><span id="chipTxt"></span></div>
+<div class="ov" id="hook">
+  <span class="row" id="hk1">SULTAN INI</span>
+  <span class="row" id="hk2"><span class="bar">DIJEMPUT</span></span>
+  <span class="row" id="hk3">DENGAN <span class="gold">RAKIT!</span></span>
+</div>
+<div class="ov" id="nameBreak">
+  <div class="w gold" id="nb1">INDRA</div>
+  <div class="mean" id="nb1m">DEWA INDRA</div>
+  <div class="plus" id="nbP">+</div>
+  <div class="w" id="nb2">GIRI</div>
+  <div class="mean" id="nb2m">GUNUNG</div>
+  <div class="final" id="nbF">NEGERI MAHLIGAI YANG TINGGI</div>
+</div>
+<div class="ov" id="debate">
+  <div class="kicker">PERTANYAAN DEBAT</div>
+  <div class="q">Kisah Rakit Kulim pantas jadi monumen di Tembilahan tidak?</div>
+  <div class="cta">Tulis pendapatmu di komentar!</div>
+  <div class="brand">NUSANTARA UNTOLD</div>
+</div>
+<div class="ov" id="subs"></div>
+
+<script src="./gsap.min.js"></script>
+<script>
+const DUR = 53.0;
+const $ = id => document.getElementById(id);
+const smooth = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+const lerp = (a, b, k) => a + (b - a) * k;
+const clamp01 = x => Math.min(1, Math.max(0, x));
+const fade = (t, a, b, c, d) => clamp01((t - a) / (b - a)) * (1 - clamp01((t - c) / (d - c)));
+
+// hook slam (satu-satunya pemakai GSAP)
+const tl = gsap.timeline({ paused: true });
+gsap.set(['#hk1', '#hk2', '#hk3'], { scale: 0.3, opacity: 0, transformOrigin: '50% 50%' });
+tl.to('#hk1', { scale: 1, opacity: 1, duration: 0.22, ease: 'back.out(2.2)' }, 0.12);
+tl.to('#hk2', { scale: 1, opacity: 1, duration: 0.22, ease: 'back.out(2.2)' }, 0.46);
+tl.to('#hk3', { scale: 1, opacity: 1, duration: 0.22, ease: 'back.out(2.2)' }, 0.84);
+tl.to('#hook', { opacity: 0, duration: 0.3 }, 3.90);
+
+// kamera plat: kunci {t, s, x, y}
+const CAM_SUNGAI = [
+  { t: 0.0, s: 1.06, x: 0, y: 4 }, { t: 9.57, s: 1.11, x: -9, y: 9 },
+  { t: 15.79, s: 1.15, x: -13, y: 13 }, { t: 20.40, s: 1.17, x: -15, y: 15 },
+  { t: 41.43, s: 1.10, x: -6, y: 8 }, { t: 45.78, s: 1.13, x: -9, y: 11 },
+];
+const CAM_ISTANA = [
+  { t: 20.23, s: 1.04, x: 0, y: 3 }, { t: 26.15, s: 1.09, x: 0, y: 8 },
+  { t: 31.67, s: 1.12, x: 3, y: 11 }, { t: 41.43, s: 1.13, x: 3, y: 12 },
+  { t: 45.78, s: 1.10, x: 0, y: 8 }, { t: 53.0, s: 1.04, x: 0, y: 3 },
+];
+function camAt(keys, t) {
+  let a = keys[0], b = keys[keys.length - 1];
+  if (t <= a.t) return a;
+  if (t >= b.t) return b;
+  for (let i = 0; i < keys.length - 1; i++) if (t >= keys[i].t && t <= keys[i + 1].t) { a = keys[i]; b = keys[i + 1]; break; }
+  const k = smooth((t - a.t) / (b.t - a.t));
+  return { s: lerp(a.s, b.s, k), x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k) };
+}
+function applyCam(el, c) { el.style.transform = `translate(${c.x.toFixed(1)}px, ${c.y.toFixed(1)}px) scale(${c.s.toFixed(4)})`; }
+$('plateSungai').style.transformOrigin = '50% 58%';
+$('plateIstana').style.transformOrigin = '50% 64%';
+
+// kunang-kunang cahaya (deterministik)
+const fx = $('fx').getContext('2d');
+function drawParticles(t) {
+  fx.clearRect(0, 0, 540, 960);
+  for (let i = 0; i < 16; i++) {
+    const L = 3.6 + (i % 5) * 0.7;
+    const ph = (t / L + i * 0.37) % 1;
+    const x = 40 + ((i * 89) % 460) + Math.sin(ph * 5 + i * 2) * 13;
+    const y = 760 - ph * 330;
+    fx.fillStyle = `rgba(255,220,130,${(0.5 * Math.sin(ph * Math.PI)).toFixed(2)})`;
+    fx.beginPath(); fx.arc(x, y, 2.3, 0, 6.2832); fx.fill();
+  }
+}
+
+const CHIPS = [
+  { t0: 9.85, t1: 15.30, text: 'TAHUN 1508' },
+  { t0: 16.05, t1: 19.75, text: 'RAKIT KULIM' },
+  { t0: 26.40, t1: 31.15, text: 'PEKAN TUA • ISTANA MAHLIGAI' },
+  { t0: 41.65, t1: 45.30, text: 'HILIR • ARAH MUARA SUNGAI' },
+];
+let SUBS = [];
+fetch('./subtitles.json').then(r => r.json()).then(j => { SUBS = j; window.__subsReady = true; });
+
+function overlaysAt(t) {
+  const chip = CHIPS.find(c => t >= c.t0 && t <= c.t1);
+  if (chip) {
+    $('chipTxt').textContent = chip.text;
+    const kin = Math.min(1, (t - chip.t0) / 0.18), kout = Math.min(1, (chip.t1 - t) / 0.25);
+    $('chip').style.opacity = String(Math.min(kin, kout));
+    $('chip').style.transform = `translateX(-50%) scale(${(0.75 + 0.25 * kin).toFixed(3)})`;
+  } else $('chip').style.opacity = '0';
+  // uraian nama s08
+  const nb = $('nameBreak');
+  if (t >= 36.49 && t <= 41.35) {
+    nb.style.opacity = '1';
+    $('dimmer').style.opacity = String(Math.min(1, (t - 36.49) / 0.4, (41.35 - t) / 0.35));
+    const show = (id, at) => { $(id).style.opacity = String(clamp01((t - at) / 0.25)); };
+    show('nb1', 36.70); show('nb1m', 36.95); show('nbP', 37.90);
+    show('nb2', 38.30); show('nb2m', 38.60); show('nbF', 39.60);
+  } else { nb.style.opacity = '0'; $('dimmer').style.opacity = '0'; }
+  // potongan sultan tidak dipakai di episode ini: kedua plat sudah memuat tokohnya
+  $('sultanWrap').style.opacity = '0';
+  // subtitle
+  const sent = SUBS.find(s => t >= s.start - 0.02 && t <= s.end + 0.35);
+  if (sent) {
+    $('subs').innerHTML = sent.words.map(w => {
+      if (t < w.s - 0.04) return `<span class="todo">${w.w}</span>`;
+      if (t <= w.e) return `<span class="cur">${w.w}</span>`;
+      return `<span>${w.w}</span>`;
+    }).join(' ');
+    $('subs').style.opacity = '1';
+  } else $('subs').style.opacity = '0';
+  $('debate').style.opacity = t >= 45.78 ? String(Math.min(1, (t - 45.78) / 0.3)) : '0';
+  // visibilitas plat
+  const sungaiVis = clamp01((1 - clamp01((t - 19.85) / 0.8)) + clamp01((t - 41.05) / 0.8) * (1 - clamp01((t - 45.40) / 0.8)));
+  const istanaVis = clamp01(clamp01((t - 19.85) / 0.8) * (1 - clamp01((t - 41.05) / 0.8)) + clamp01((t - 45.40) / 0.8));
+  $('plateSungai').style.opacity = String(sungaiVis);
+  $('plateIstana').style.opacity = String(istanaVis);
+}
+
+window.renderFrame = function (t) {
+  t = Math.min(Math.max(t, 0), DUR);
+  tl.seek(t, false);
+  applyCam($('plateSungai'), camAt(CAM_SUNGAI, t));
+  applyCam($('plateIstana'), camAt(CAM_ISTANA, t));
+  drawParticles(t);
+  overlaysAt(t);
+};
+window.__ready = true;
+window.renderFrame(0);
+</script>
+</body>
+</html>

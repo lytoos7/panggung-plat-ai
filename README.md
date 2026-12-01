@@ -1,0 +1,44 @@
+# Panggung Plat AI
+
+Skill untuk membuat video cerita vertikal (9:16) kelas dokumenter dari **plat ilustrasi hasil generate AI** yang dihidupkan kamera virtual, tanpa model video AI berbayar dan tanpa menggambar vektor dengan kode.
+
+![Pratinjau hasil](pratinjau.mp4)
+
+## Idenya
+
+Hasil video AI yang terlihat mahal hampir tidak pernah digambar dengan kode. Visualnya berasal dari ilustrasi yang digenerate AI, lalu keahlian pembuatnya ada pada penyusunan: gerak kamera di atas plat, lapisan tipografi yang disiplin, dan ketukan visual yang mengikuti narasi.
+
+Skill ini membakukan metode itu menjadi alur yang bisa diulang:
+
+1. Riset fakta terverifikasi dan naskah berstruktur viral (klaim ekstrem di 3 detik pertama, tangga penasaran, pertanyaan debat di akhir).
+2. Generate aset: satu aset karakter sebagai acuan konsistensi, lalu plat adegan vertikal per segmen. Tokoh selalu sesuai isi cerita, tidak ada presenter generik.
+3. Potong tokoh dengan U²-Net bila perlu tampil di atas plat lain, dengan aturan anti tokoh ganda.
+4. Susun satu komposisi HTML deterministik `renderFrame(t)`: plat digerakkan tabel kunci kamera, scrim keterbacaan, partikel deterministik, hook banting kata per kata, chip fakta yang lebarnya mengikuti teks, tipografi uraian istilah, subtitle karaoke (teks naskah, waktu narasi), dan kartu debat bermerek akun tayang.
+5. Tangkap bingkai demi bingkai dengan Puppeteer (JPG q88, bisa dilanjutkan), rakit ke 1080x1920, normalisasi audio ke −14 LUFS / TP −1,5 dBTP, QC bingkai diam di setiap ketukan, lalu hapus folder frames.
+
+Aturan kerasnya lahir dari kegagalan nyata: tokoh digambar tangan dengan kode vektor ditolak mentah-mentah oleh penonton pertama skill ini, tokoh 3D juga ditolak, dan teks yang meluber dari pilnya serta merek akun yang tertukar semuanya pernah terjadi. Semuanya kini tertulis sebagai larangan di SKILL.md.
+
+## Isi repo
+
+- `SKILL.md` — skill lengkapnya (format SKILL.md: salin folder ini ke direktori skills agen AI kamu, misalnya `~/.claude/skills/` atau folder custom skills, lalu agen akan memakainya saat kamu meminta video cerita vertikal).
+- `contoh/` — satu episode utuh yang lolos penilaian: komposisi `index.html`, skrip tangkap `capture.cjs`, aset plat dan potongan tokoh, fon, dan `subtitles.json`.
+- `pratinjau.mp4` — hasil akhir episode contoh pada kualitas pratinjau (720x1280). Versi produksinya dirender pada 1080x1920.
+
+Episode contoh: **Sultan Indragiri** untuk seri Nusantara Untold. Narasi pada contoh memakai TTS lokal untuk keperluan demo; produksi memakai suara final seri masing-masing sesuai aturan di SKILL.md.
+
+## Menjalankan contoh
+
+```bash
+cd contoh
+python3 -m http.server 8945   # sajikan komposisi
+node capture.cjs              # tangkap 1.590 bingkai ke frames/
+ffmpeg -framerate 30 -i frames/f%04d.jpg -i narasi.wav \
+  -vf "scale=1080:1920:flags=lanczos" -c:v libx264 -crf 23 \
+  -af "loudnorm=I=-14:TP=-1.5:LRA=11" -c:a aac hasil.mp4
+```
+
+Kebutuhan: Node.js dengan Puppeteer + Chrome lokal, FFmpeg, dan fon pada folder `fonts/` (Montserrat dan Inter, lisensi OFL).
+
+## Lisensi
+
+MIT, lihat `LICENSE`. Aset ilustrasi pada `contoh/assets/` digenerate dengan AI untuk episode contoh ini dan ikut dilisensikan MIT sebagai bagian dari repo.

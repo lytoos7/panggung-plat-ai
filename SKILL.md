@@ -1,0 +1,92 @@
+---
+name: panggung-plat-ai
+description: Buat video cerita vertikal (9:16) dari plat ilustrasi hasil generate AI yang digerakkan kamera virtual, dengan tokoh yang sesuai isi cerita, tipografi hook, chip fakta, subtitle karaoke, dan kartu debat, dirender lokal dari satu file HTML deterministik. Pakai skill ini saat user meminta video cerita bergaya ilustrasi sinematik datar, episode sejarah/nusantara/fakta dengan tokoh dari ceritanya sendiri, atau video vertikal kelas dokumenter tanpa model video AI berbayar dan tanpa menggambar vektor tangan.
+---
+
+# Panggung Plat AI
+
+Video cerita vertikal yang seluruh visualnya adalah **ilustrasi hasil generate AI** kelas dokumenter: plat adegan digerakkan kamera virtual (push-in lambat, geser, silang pudar), tokoh cerita tampil di dalam platnya atau sebagai potongan bersih di atas plat, lalu dilapisi sistem tipografi profesional: hook banting kata per kata, chip fakta, tipografi uraian, subtitle karaoke, dan kartu debat. Semua dirender lokal dari satu komposisi HTML deterministik `renderFrame(t)`, jadi hasilnya konsisten, bisa diulang persis, dan tidak ada biaya per klip.
+
+Bedakan dari jalur lain:
+- Panggung 3D = tokoh 3D ber-rig. Ditolak user 1 Des 2026 ("jelek hasilnya kalau 3d"). Bukan ini.
+- Gambar vektor tangan (SVG/Canvas digambar dari kode) = DITOLAK user 1 Des 2026 ("masih jelek, masih jauh dari kata bagus"). **Jangan pernah menggambar tokoh atau latar dengan kode.** Kelas visual yang diterima user selalu berasal dari ilustrasi generate AI.
+- MiniMax H3 = video AI bergerak fotorealistik, lambat dan tergantung sesi GPU. Jalur ini adalah ilustrasi diam yang dihidupkan kamera dan lapisan, bukan video bergerak.
+
+## Aturan keras
+
+1. **Semua visual dari generate AI.** Tokoh, latar, dan properti berasal dari gambar yang digenerate, bukan digambar kode. Kode hanya menyusun, menggerakkan kamera, dan melapisi teks.
+2. **Tokoh sesuai isi cerita.** Cerita tentang raja memakai tokoh rajanya, cerita tentang hewan memakai hewannya. Presenter generik (robot, maskot, orang acak) DILARANG. Tokoh dan latar diambil dari subjek cerita itu sendiri.
+3. **Proporsi dewasa, gaya ilustrasi sinematik datar.** Figur manusia berproporsi dewasa seperti ilustrasi dokumenter premium. Gaya chibi atau maskot kepala besar DILARANG TOTAL.
+4. **Teks muat panel.** Lebar pil/chip mengikuti teksnya (lebar otomatis + bantalan simetris) atau ukuran huruf menyusut otomatis sampai muat. QC wajib memeriksa setiap label.
+5. **Merek mengikuti akun tayang.** Wordmark di dalam video dan kartu penutup memakai merek akun/seri tempat video itu tayang, tidak pernah menyalin merek dari seri lain.
+6. **Tanpa em dash** di semua teks yang ditulis (naskah, caption, dokumen).
+7. **Konsistensi tokoh antar plat.** Deskripsi tokoh (pakaian, warna, aksesori, ciri wajah) ditulis PERSIS sama di semua prompt generate satu episode. Satu aset karakter latar polos dibuat lebih dulu sebagai acuan gaya dan rujukan deskripsi.
+
+## Alur produksi
+
+### 1. Riset dan naskah
+- Verifikasi fakta dari minimal dua sumber yang bisa dicek (jurnal, ensiklopedia, media tepercaya). Klaim dari satu sumber lokal yang lemah jangan dipakai.
+- Struktur viral terkunci: klaim paling ekstrem di 3 detik pertama tanpa pembuka, tangga rasa penasaran, putaran di akhir, tutup pertanyaan debat yang memancing komentar.
+- Naskah dipecah per kalimat; satu kalimat adalah satu unit narasi dan satu unit subtitle. Frasa angka tahun dipecah menjadi kalimat pendek tersendiri.
+- Durasi mengikuti seri: 60 detik (60 dtk, ±105 kata), 52 detik (±95 kata), 35 sampai 45 detik (±80 kata).
+
+### 2. Narasi
+- Produksi memakai suara final seri masing-masing (di sistem Lytoos: Charon langsung dengan Style Instructions logat Indonesia ketat, WAJIB cek spektrum: pita rendah lebih dari 10 dB di bawah rata-rata keseluruhan atau rata-rata di bawah −20 dB berarti TOLAK dan generate ulang, jangan ditambal EQ).
+- Untuk demo/contoh, TTS lokal boleh dipakai, tapi WAJIB dinyatakan terbuka ke user bahwa itu bukan suara produksi.
+- Simpan batas waktu tiap kalimat (detik mulai dan selesai). Semua ketukan visual di komposisi diturunkan dari batas ini.
+
+### 3. Generate aset (urutan wajib)
+1. **Aset karakter**: tokoh utama satu badan penuh, latar polos satu warna gelap kontras, gaya "flat cinematic storybook illustration", komposisi vertikal. Ini acuan konsistensi.
+2. **Plat adegan**: satu plat per segmen adegan (biasanya 2 sampai 4 plat per episode), vertikal 9:16, "no text". Plat boleh memuat tokohnya langsung di dalam adegan (paling aman untuk konsistensi dan paling sinematik).
+3. **Potongan tokoh (opsional)**: potong aset karakter dengan U²-Net bila tokoh perlu tampil di atas plat lain (mis. adegan uraian nama). PERINGATAN tokoh ganda: jangan tampilkan potongan di atas plat yang sudah memuat tokoh yang sama; pilih salah satu.
+
+Pola prompt plat (Bahasa Inggris memberi hasil terbaik):
+
+```
+Flat cinematic storybook illustration, vertical 9:16 composition:
+[adegan konkret: siapa, di mana, sedang apa], [cahaya/waktu: dusk, blue hour],
+[suasana], rich detailed painterly illustration in the style of a premium
+animated history documentary, no text.
+```
+
+Pola prompt karakter: deskripsi tokoh lengkap (pakaian + warna + aksesori + ciri) + "standing tall facing forward, full body, alone centered on a plain solid dark [warna] background, dramatic warm rim lighting".
+
+### 4. Komposisi (satu file index.html)
+Lapisan dari bawah ke atas:
+1. **Plat** `<img>` memenuhi panggung 540x960, `object-fit: cover`.
+2. **Scrim** atas dan bawah (gradasi gelap transparan) agar teks selalu terbaca di atas plat terang.
+3. **Kanvas partikel** deterministik (kunang-kunang, debu, percik) sebagai fungsi murni dari t.
+4. **Peredup** untuk adegan tipografi (opacity mengikuti jendela adegannya).
+5. **Potongan tokoh** (bila dipakai) dengan bayangan tanah elips radial.
+6. **Lapisan teks**: wordmark, chip fakta, hook, tipografi uraian, kartu debat, subtitle.
+
+Gerak kamera plat memakai **tabel kunci** per plat: daftar `{t, s, x, y}` (waktu, skala, geser), diinterpolasi halus (smoothstep) di `renderFrame(t)`. `transform-origin` per plat diarahkan ke subjeknya (mis. `50% 64%` untuk tokoh di tengah bawah). Push-in lambat 1,04 ke 1,17 selama satu segmen terasa sinematik; perpindahan plat memakai silang pudar 0,8 detik. Filter CSS pada plat per bingkai DILARANG (lambat dan tidak perlu); perlakuan gambar dibakar ke berkas asetnya sejak awal.
+
+Sistem teks:
+- **Hook**: tiga baris, muncul banting satu per satu (skala 0,3 ke 1, back.out) pada 0,12 / 0,46 / 0,84 detik, hilang di akhir kalimat pertama. Satu baris boleh berupa bilah warna aksen.
+- **Chip fakta**: pil gelap tepi aksen, lebar mengikuti teks, muncul tepat pada ketukan faktanya, maksimal 4 per episode.
+- **Tipografi uraian**: untuk memecah istilah/nama (mis. kata asal + arti, tampil bergantian), huruf Montserrat 900 besar, arti berhuruf kapital berjarak, diakhiri pil kesimpulan.
+- **Subtitle karaoke**: teks dari NASKAH, waktu dari batas kalimat yang dibagi per kata berbobot panjang kata. Kata yang sedang diucapkan berwarna aksen; kata yang belum diucapkan disembunyikan (opacity 0) agar mata mengikuti suara. Kotak gelap di bawah, selalu di dalam panggung.
+- **Kartu debat**: muncul di kalimat terakhir, pertanyaan debat + ajakan komentar + merek seri. Tidak ditimpa elemen lain.
+
+Semua ketukan (hook, chip, uraian, kartu) diturunkan dari batas kalimat narasi, bukan ditebak.
+
+### 5. Tangkap dan rakit
+- Sajikan folder proyek lewat HTTP lokal, tangkap dengan Puppeteer: untuk tiap bingkai panggil `renderFrame(t)`, tunggu 1x requestAnimationFrame, simpan JPG kualitas 88 pada 540x960. Skrip tangkap WAJIB bisa dilanjutkan (bingkai yang sudah ada dilewati).
+- Plat foto/ilustrasi membuat tangkapan ±4x lebih lambat dari komposisi vektor (acuan: 1.590 bingkai ±200 detik). Itu normal, bukan macet.
+- Rakit: naikkan ke 1080x1920 (lanczos + unsharp ringan), H.264. CRF 19 pada plat kaya detail menghasilkan berkas sangat besar (acuan 73 MB per 53 detik); pakai CRF 23 (acuan 36,7 MB) kecuali ada alasan khusus.
+- Audio: loudnorm dua tahap ke −14 LUFS, TP ≤ −1,5 dBTP. Tahap 1 ukur, tahap 2 terapkan linear dengan nilai terukur, lalu pangkas −0,3 dB. Verifikasi hasil akhir dengan pengukuran ulang.
+
+### 6. QC dan bersih-bersih
+- Ambil bingkai diam di setiap ketukan (hook, tiap chip, uraian, klimaks, debat) dan PERIKSA dengan mata: tokoh sesuai cerita, tidak ada tokoh ganda, setiap teks muat panelnya, merek benar, subtitle terbaca.
+- Setelah MP4 final terverifikasi, HAPUS folder `frames/` episode itu (bisa dibuat ulang dari kodenya kapan pun).
+
+## Batasan jujur
+
+- Platnya diam: gerak berasal dari kamera, silang pudar, partikel, dan tipografi. Untuk adegan yang menuntut gerak tokoh sungguhan (berjalan, bertarung), jalur ini kalah dari video AI; pilih topik dan adegan yang kuat secara komposisi.
+- Konsistensi wajah tokoh antar plat bergantung pada kedisiplinan prompt; plat yang memuat tokohnya langsung di dalam adegan memberi hasil paling aman.
+- Jangan janjikan fotorealisme. Kelasnya adalah ilustrasi dokumenter premium.
+
+## Contoh acuan
+
+Folder `contoh/` di repo skill ini berisi satu episode utuh yang lolos penilaian user (Sultan Indragiri, seri Nusantara Untold): komposisi, skrip tangkap, aset plat, dan berkas subtitle. `pratinjau.mp4` adalah hasil akhirnya pada kualitas pratinjau.
