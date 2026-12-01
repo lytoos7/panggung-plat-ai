@@ -32,7 +32,7 @@ Aturan kerasnya lahir dari kegagalan nyata: tokoh digambar tangan dengan kode ve
 ## Isi repo
 
 - `SKILL.md` — skill lengkapnya (format SKILL.md: salin folder ini ke direktori skills agen AI kamu, misalnya `~/.claude/skills/` atau folder custom skills, lalu agen akan memakainya saat kamu meminta video cerita vertikal).
-- `contoh/` — satu episode utuh yang lolos penilaian: komposisi `index.html`, skrip tangkap `capture.cjs`, aset plat dan potongan tokoh, fon, `subtitles.json`, dan `narasi.md` (paket narasi siap tempel AI Studio untuk episode itu).
+- `contoh/` — satu episode utuh yang lolos penilaian: komposisi `index.html`, skrip tangkap `capture.cjs`, aset plat dan potongan tokoh, fon, `subtitles.json`, dan `narasi.md` (paket narasi siap tempel AI Studio untuk episode itu). Merek "Nusantara Untold" di dalam contoh adalah nama kanal episode contohnya; di videomu, wordmark dan kartu debat selalu memakai nama kanalmu sendiri, yang ditanyakan skill di awal sebagai variabel `[NAMA KANAL]`.
 - `pratinjau.mp4` — hasil akhir episode contoh pada kualitas pratinjau (720x1280). Versi produksinya dirender pada 1080x1920.
 - `pratinjau-16x9.mp4` — episode yang sama dirender ulang dalam format 16:9 (pratinjau 1280x720, produksi 1920x1080), sebagai bukti format lanskap: plat digenerate ulang lanskap dengan subjek di kanan, tata letak mengikuti tabel format di SKILL.md.
 

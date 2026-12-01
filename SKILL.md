@@ -18,7 +18,7 @@ Bedakan dari jalur lain:
 2. **Tokoh sesuai isi cerita.** Cerita tentang raja memakai tokoh rajanya, cerita tentang hewan memakai hewannya. Presenter generik (robot, maskot, orang acak) DILARANG. Tokoh dan latar diambil dari subjek cerita itu sendiri.
 3. **Proporsi dewasa, gaya ilustrasi sinematik datar.** Figur manusia berproporsi dewasa seperti ilustrasi dokumenter premium. Gaya chibi atau maskot kepala besar DILARANG TOTAL.
 4. **Teks muat panel.** Lebar pil/chip mengikuti teksnya (lebar otomatis + bantalan simetris) atau ukuran huruf menyusut otomatis sampai muat. QC wajib memeriksa setiap label.
-5. **Merek mengikuti akun tayang.** Wordmark di dalam video dan kartu penutup memakai merek akun/seri tempat video itu tayang, tidak pernah menyalin merek dari seri lain.
+5. **Merek mengikuti akun tayang.** Wordmark di dalam video dan kartu penutup memakai merek akun/seri tempat video itu tayang, tidak pernah menyalin merek dari seri lain. Nama kanal adalah isian pemakai di Langkah 0 (variabel `[NAMA KANAL]`), bukan bawaan dari contoh; contoh memakai Nusantara Untold hanya karena itu kanal episode contohnya.
 6. **Tanpa em dash** di semua teks yang ditulis (naskah, caption, dokumen).
 7. **Konsistensi tokoh antar plat.** Deskripsi tokoh (pakaian, warna, aksesori, ciri wajah) ditulis PERSIS sama di semua prompt generate satu episode. Satu aset karakter latar polos dibuat lebih dulu sebagai acuan gaya dan rujukan deskripsi.
 
@@ -54,7 +54,7 @@ Prinsip ganti format: semua posisi elemen dinyatakan relatif terhadap panggung (
 
 ### 0. Pilihan produksi: genre, bahasa, dan format
 
-Skill ini dimulai dari pilihan, bukan langsung produksi. Ada **tiga pilihan yang ditanyakan di awal, dalam satu kali tanya**: genre cerita, bahasa narasi, dan format video. Jangan langsung membuat video sebelum ketiganya jelas. Bila pemakai sudah menyebut salah satunya, jangan tanyakan lagi yang itu; tanyakan hanya yang belum disebut.
+Skill ini dimulai dari pilihan, bukan langsung produksi. Ada **tiga pilihan dan satu isian yang ditanyakan di awal, dalam satu kali tanya**: genre cerita, bahasa narasi, format video, dan nama kanal pemakai. Jangan langsung membuat video sebelum semuanya jelas. Bila pemakai sudah menyebut salah satunya, jangan tanyakan lagi yang itu; tanyakan hanya yang belum disebut.
 
 **Menu genre.** Bila pemakai belum menyebut topik, tawarkan pilihan genre berikut dan minta ia memilih satu (atau menyebut topik bebasnya sendiri).
 
@@ -97,7 +97,9 @@ Setiap bahasa punya blok Style Instructions bakunya sendiri di langkah 2. Jangan
 
 **Menu format.** Pemakai memilih satu format sebelum produksi dimulai: **9:16** (Reels, Shorts, TikTok), **16:9** (YouTube panjang, Facebook lanskap), atau **1:1** (feed Instagram/Facebook). Acuan ukuran panggung dan tata letaknya ada di bagian Format dan tata letak. Bila pemakai menyebut platform tujuannya, format yang cocok boleh langsung dipakai dan cukup dikonfirmasi, tidak perlu ditanyakan ulang.
 
-**Lewati yang sudah jelas.** Bila pemakai datang dengan topik, bahasa, atau format yang sudah disebut, jangan tawarkan menu untuk yang sudah jelas itu. Nilai bawaan bila pemakai tidak menjawab: bahasa Indonesia dan format 9:16. Genre atau topik tidak punya nilai bawaan; wajib dipilih atau disebut pemakai.
+**Isian nama kanal (merek di video).** Wordmark di pojok video, merek di kartu debat, dan kartu penutup memakai **nama kanal atau seri milik pemakai sendiri**, yang ditanyakan di awal dan diperlakukan sebagai variabel `[NAMA KANAL]` di seluruh komposisi. DILARANG memakai nama kanal dari contoh mana pun: "Nusantara Untold" yang muncul di contoh skill ini adalah nama kanal episode contohnya, bukan bawaan skill dan bukan untuk ditiru. Bila pemakai belum punya nama kanal, minta ia menentukannya sekarang; video tidak boleh terbit dengan merek kanal orang lain.
+
+**Lewati yang sudah jelas.** Bila pemakai datang dengan topik, bahasa, format, atau nama kanal yang sudah disebut, jangan tawarkan menu untuk yang sudah jelas itu. Nilai bawaan bila pemakai tidak menjawab: bahasa Indonesia dan format 9:16. Genre atau topik tidak punya nilai bawaan; wajib dipilih atau disebut pemakai. Nama kanal juga tidak punya nilai bawaan; wajib dari pemakai.
 
 Setelah judul dipilih, alur berlanjut seperti biasa: riset memverifikasi judul itu (bila tidak terbukti, kembali ke daftar judul dan pilih cadangan), naskah ditulis dalam bahasa terpilih, dan paket narasi `narasi.md` dihasilkan agar pemakai bisa memasukkan narasinya secara manual di Google AI Studio.
 
@@ -186,7 +188,7 @@ Lapisan dari bawah ke atas:
 3. **Kanvas partikel** deterministik (kunang-kunang, debu, percik) sebagai fungsi murni dari t.
 4. **Peredup** untuk adegan tipografi (opacity mengikuti jendela adegannya).
 5. **Potongan tokoh** (bila dipakai) dengan bayangan tanah elips radial.
-6. **Lapisan teks**: wordmark, chip fakta, hook, tipografi uraian, kartu debat, subtitle.
+6. **Lapisan teks**: wordmark (teksnya selalu `[NAMA KANAL]` dari Langkah 0), chip fakta, hook, tipografi uraian, kartu debat, subtitle.
 
 Gerak kamera plat memakai **tabel kunci** per plat: daftar `{t, s, x, y}` (waktu, skala, geser), diinterpolasi halus (smoothstep) di `renderFrame(t)`. `transform-origin` per plat diarahkan ke subjeknya (mis. `50% 64%` untuk tokoh di tengah bawah). Push-in lambat 1,04 ke 1,17 selama satu segmen terasa sinematik; perpindahan plat memakai silang pudar 0,8 detik. Filter CSS pada plat per bingkai DILARANG (lambat dan tidak perlu); perlakuan gambar dibakar ke berkas asetnya sejak awal.
 
