@@ -58,10 +58,35 @@ Prinsip ganti format: semua posisi elemen dinyatakan relatif terhadap panggung (
 - Naskah dipecah per kalimat; satu kalimat adalah satu unit narasi dan satu unit subtitle. Frasa angka tahun dipecah menjadi kalimat pendek tersendiri.
 - Durasi mengikuti seri: 60 detik (60 dtk, ±105 kata), 52 detik (±95 kata), 35 sampai 45 detik (±80 kata).
 
-### 2. Narasi
-- Produksi memakai suara final seri masing-masing (di sistem Lytoos: Charon langsung dengan Style Instructions logat Indonesia ketat, WAJIB cek spektrum: pita rendah lebih dari 10 dB di bawah rata-rata keseluruhan atau rata-rata di bawah −20 dB berarti TOLAK dan generate ulang, jangan ditambal EQ).
-- Untuk demo/contoh, TTS lokal boleh dipakai, tapi WAJIB dinyatakan terbuka ke user bahwa itu bukan suara produksi.
-- Simpan batas waktu tiap kalimat (detik mulai dan selesai). Semua ketukan visual di komposisi diturunkan dari batas ini.
+### 2. Paket narasi (naskah + gaya, siap tempel ke AI Studio)
+
+Skill ini tidak berhenti di naskah. Setiap episode WAJIB menghasilkan satu berkas paket narasi `narasi.md` yang siap ditempel ke Google AI Studio (Gemini Speech) atau alat TTS sejenis, tanpa penyuntingan tambahan. Isinya dua bagian:
+
+**A. Style Instructions induk.** Satu blok teks yang ditempel apa adanya ke kolom Style instructions di AI Studio dan berlaku untuk semua segmen episode itu. Blok baku (sesuaikan nama suara di baris pertama):
+
+```
+Kamu adalah narator dokumenter sejarah berbahasa Indonesia dengan suara Charon.
+Bacakan teks dengan logat Indonesia yang penuh dan jelas, tanpa aksen atau lilt Inggris sama sekali.
+Suara tegas, jernih, dan penuh tenaga dari awal sampai akhir. DILARANG berbisik, mendesah, atau melemah di bagian mana pun.
+Tempo sedang cenderung cepat, tanpa jeda mati. Beri tekanan pada kata yang ditulis HURUF BESAR.
+Alur emosi mengikuti struktur cerita: kalimat pertama dihantam penuh tenaga, ketegangan naik bertahap, klimaks di puncak paling keras, dan pertanyaan penutup disampaikan hangat mengundang jawaban.
+Baca semua angka dan tahun persis seperti tertulis, karena sudah dieja dengan kata.
+Ucapkan nama asing dan nama tempat dengan pelafalan Indonesia yang wajar.
+```
+
+Aturan blok induk:
+- Larangan berbisik ditulis eksplisit. Pelajaran produksi nyata: arahan seperti "nyaris berbisik" pernah membuat keluaran benar-benar berbisik dan harus digenerate ulang.
+- Satu blok induk untuk seluruh episode agar warna suara konsisten. Perubahan emosi per segmen ditulis sebagai catatan gaya per segmen (bagian B), bukan dengan mengganti blok induk.
+
+**B. Segmen narasi.** Daftar segmen, satu segmen = satu kalimat = satu kali generate di AI Studio. Tiap segmen memuat nomor, teks baca persis, dan catatan gaya segmen itu (misalnya: "hantam, tekan kata RAKIT", "naik, makin penasaran", "puncak, paling keras", "hangat, ajak menjawab"). Aturan teks segmen:
+- Teks segmen adalah SATU-SATUNYA sumber kebenaran: teks subtitle menyalin persis dari sini.
+- Semua angka, tahun, dan jumlah DIEJA dengan kata ("seribu lima ratus delapan", bukan "1508"), karena TTS keliru membaca angka mentah.
+- Kata yang ditekan ditulis HURUF BESAR di dalam teks segmen, dan blok induk memerintahkan penekanan itu.
+- Unduh hasil tiap segmen sebagai WAV bernama berurutan (seg01.wav, seg02.wav, dan seterusnya), lalu sambung dengan jeda tetap 0,28 detik antar segmen.
+
+**C. QC suara.** Setelah semua segmen jadi: cek spektrum wajib (pita rendah lebih dari 10 dB di bawah rata-rata keseluruhan, atau rata-rata di bawah −20 dB, berarti segmen itu DITOLAK dan digenerate ulang; jangan ditambal EQ). Dengarkan ujung tiap segmen untuk memastikan tidak ada kata terpotong. Catat batas waktu tiap segmen (detik mulai dan selesai), karena semua ketukan visual komposisi diturunkan dari batas ini.
+
+Untuk demo atau contoh, TTS lokal boleh menggantikan paket ini, tapi WAJIB dinyatakan terbuka ke user bahwa itu bukan suara produksi.
 
 ### 3. Generate aset (urutan wajib)
 1. **Aset karakter**: tokoh utama satu badan penuh, latar polos satu warna gelap kontras, gaya "flat cinematic storybook illustration", komposisi vertikal. Ini acuan konsistensi.

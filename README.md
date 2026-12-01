@@ -20,7 +20,7 @@ Hasil video AI yang terlihat mahal hampir tidak pernah digambar dengan kode. Vis
 
 Skill ini membakukan metode itu menjadi alur yang bisa diulang:
 
-1. Riset fakta terverifikasi dan naskah berstruktur viral (klaim ekstrem di 3 detik pertama, tangga penasaran, pertanyaan debat di akhir).
+1. Riset fakta terverifikasi dan naskah berstruktur viral (klaim ekstrem di 3 detik pertama, tangga penasaran, pertanyaan debat di akhir), lalu susun paket narasi `narasi.md`: Style Instructions induk siap tempel ke Google AI Studio plus segmen per kalimat dengan catatan gaya, angka dieja kata, dan kata tekanan berhuruf besar.
 2. Generate aset: satu aset karakter sebagai acuan konsistensi, lalu plat adegan vertikal per segmen. Tokoh selalu sesuai isi cerita, tidak ada presenter generik.
 3. Potong tokoh dengan U²-Net bila perlu tampil di atas plat lain, dengan aturan anti tokoh ganda.
 4. Susun satu komposisi HTML deterministik `renderFrame(t)`: plat digerakkan tabel kunci kamera, scrim keterbacaan, partikel deterministik, hook banting kata per kata, chip fakta yang lebarnya mengikuti teks, tipografi uraian istilah, subtitle karaoke (teks naskah, waktu narasi), dan kartu debat bermerek akun tayang.
@@ -31,7 +31,7 @@ Aturan kerasnya lahir dari kegagalan nyata: tokoh digambar tangan dengan kode ve
 ## Isi repo
 
 - `SKILL.md` — skill lengkapnya (format SKILL.md: salin folder ini ke direktori skills agen AI kamu, misalnya `~/.claude/skills/` atau folder custom skills, lalu agen akan memakainya saat kamu meminta video cerita vertikal).
-- `contoh/` — satu episode utuh yang lolos penilaian: komposisi `index.html`, skrip tangkap `capture.cjs`, aset plat dan potongan tokoh, fon, dan `subtitles.json`.
+- `contoh/` — satu episode utuh yang lolos penilaian: komposisi `index.html`, skrip tangkap `capture.cjs`, aset plat dan potongan tokoh, fon, `subtitles.json`, dan `narasi.md` (paket narasi siap tempel AI Studio untuk episode itu).
 - `pratinjau.mp4` — hasil akhir episode contoh pada kualitas pratinjau (720x1280). Versi produksinya dirender pada 1080x1920.
 - `pratinjau-16x9.mp4` — episode yang sama dirender ulang dalam format 16:9 (pratinjau 1280x720, produksi 1920x1080), sebagai bukti format lanskap: plat digenerate ulang lanskap dengan subjek di kanan, tata letak mengikuti tabel format di SKILL.md.
 
