@@ -1,6 +1,16 @@
 # Panggung Plat AI
 
-Skill untuk membuat video cerita vertikal (9:16) kelas dokumenter dari **plat ilustrasi hasil generate AI** yang dihidupkan kamera virtual, tanpa model video AI berbayar dan tanpa menggambar vektor dengan kode.
+Skill untuk membuat video cerita kelas dokumenter dari **plat ilustrasi hasil generate AI** yang dihidupkan kamera virtual, tanpa model video AI berbayar dan tanpa menggambar vektor dengan kode.
+
+## Tiga format resmi
+
+| Format | Panggung | Keluaran | Untuk |
+| --- | --- | --- | --- |
+| 9:16 | 540x960 | 1080x1920 | Reels, Shorts, TikTok |
+| 16:9 | 960x540 | 1920x1080 | YouTube panjang, Facebook lanskap |
+| 1:1 | 720x720 | 1080x1080 | Feed Instagram/Facebook |
+
+Yang berubah antar format hanya ukuran panggung, kata komposisi pada prompt plat, dan tata letak teks (tabel lengkap ada di SKILL.md). Resep kamera, ketukan visual, dan audionya sama.
 
 ![Pratinjau hasil](pratinjau.mp4)
 
@@ -33,7 +43,7 @@ cd contoh
 python3 -m http.server 8945   # sajikan komposisi
 node capture.cjs              # tangkap 1.590 bingkai ke frames/
 ffmpeg -framerate 30 -i frames/f%04d.jpg -i narasi.wav \
-  -vf "scale=1080:1920:flags=lanczos" -c:v libx264 -crf 23 \
+  -vf "scale=1080:1920:flags=lanczos" -c:v libx264 -crf 23 \   # skala disesuaikan format: 1080x1920, 1920x1080, atau 1080x1080
   -af "loudnorm=I=-14:TP=-1.5:LRA=11" -c:a aac hasil.mp4
 ```
 

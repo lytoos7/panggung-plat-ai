@@ -1,11 +1,11 @@
 ---
 name: panggung-plat-ai
-description: Buat video cerita vertikal (9:16) dari plat ilustrasi hasil generate AI yang digerakkan kamera virtual, dengan tokoh yang sesuai isi cerita, tipografi hook, chip fakta, subtitle karaoke, dan kartu debat, dirender lokal dari satu file HTML deterministik. Pakai skill ini saat user meminta video cerita bergaya ilustrasi sinematik datar, episode sejarah/nusantara/fakta dengan tokoh dari ceritanya sendiri, atau video vertikal kelas dokumenter tanpa model video AI berbayar dan tanpa menggambar vektor tangan.
+description: Buat video cerita dari plat ilustrasi hasil generate AI yang digerakkan kamera virtual, dalam format 9:16, 16:9, atau 1:1, dengan tokoh yang sesuai isi cerita, tipografi hook, chip fakta, subtitle karaoke, dan kartu debat, dirender lokal dari satu file HTML deterministik. Pakai skill ini saat user meminta video cerita bergaya ilustrasi sinematik datar, episode sejarah/nusantara/fakta dengan tokoh dari ceritanya sendiri, atau video kelas dokumenter (vertikal, lanskap, atau persegi) tanpa model video AI berbayar dan tanpa menggambar vektor tangan.
 ---
 
 # Panggung Plat AI
 
-Video cerita vertikal yang seluruh visualnya adalah **ilustrasi hasil generate AI** kelas dokumenter: plat adegan digerakkan kamera virtual (push-in lambat, geser, silang pudar), tokoh cerita tampil di dalam platnya atau sebagai potongan bersih di atas plat, lalu dilapisi sistem tipografi profesional: hook banting kata per kata, chip fakta, tipografi uraian, subtitle karaoke, dan kartu debat. Semua dirender lokal dari satu komposisi HTML deterministik `renderFrame(t)`, jadi hasilnya konsisten, bisa diulang persis, dan tidak ada biaya per klip.
+Video cerita yang seluruh visualnya adalah **ilustrasi hasil generate AI** kelas dokumenter, dalam tiga format resmi: **9:16** (Reels, Shorts, TikTok), **16:9** (YouTube panjang, Facebook lanskap), dan **1:1** (feed Instagram/Facebook). Plat adegan digerakkan kamera virtual (push-in lambat, geser, silang pudar), tokoh cerita tampil di dalam platnya atau sebagai potongan bersih di atas plat, lalu dilapisi sistem tipografi profesional: hook banting kata per kata, chip fakta, tipografi uraian, subtitle karaoke, dan kartu debat. Semua dirender lokal dari satu komposisi HTML deterministik `renderFrame(t)`, jadi hasilnya konsisten, bisa diulang persis, dan tidak ada biaya per klip.
 
 Bedakan dari jalur lain:
 - Panggung 3D = tokoh 3D ber-rig. Ditolak user 1 Des 2026 ("jelek hasilnya kalau 3d"). Bukan ini.
@@ -21,6 +21,34 @@ Bedakan dari jalur lain:
 5. **Merek mengikuti akun tayang.** Wordmark di dalam video dan kartu penutup memakai merek akun/seri tempat video itu tayang, tidak pernah menyalin merek dari seri lain.
 6. **Tanpa em dash** di semua teks yang ditulis (naskah, caption, dokumen).
 7. **Konsistensi tokoh antar plat.** Deskripsi tokoh (pakaian, warna, aksesori, ciri wajah) ditulis PERSIS sama di semua prompt generate satu episode. Satu aset karakter latar polos dibuat lebih dulu sebagai acuan gaya dan rujukan deskripsi.
+
+## Format dan tata letak
+
+Metode ini tidak terikat satu rasio. Yang berubah antar format hanyalah ukuran panggung, kata komposisi pada prompt plat, dan tata letak teks. Resep kamera, ketukan visual, dan audio sama persis.
+
+| Format | Panggung | Keluaran | Kata prompt plat | Untuk |
+| --- | --- | --- | --- | --- |
+| 9:16 | 540x960 | 1080x1920 | "vertical 9:16 composition" | Reels, Shorts, TikTok |
+| 16:9 | 960x540 | 1920x1080 | "horizontal 16:9 composition" | YouTube panjang, FB lanskap |
+| 1:1 | 720x720 | 1080x1080 | "square 1:1 composition" | Feed Instagram/Facebook |
+
+Ukuran teks acuan per format (px pada ukuran panggung):
+
+| Elemen | 9:16 | 16:9 | 1:1 |
+| --- | --- | --- | --- |
+| Hook | 59 | 54 | 56 |
+| Chip fakta | 18,5 | 20 | 19 |
+| Subtitle | 24,5, lebar 83% | 26, lebar 62% | 25, lebar 84% |
+| Judul kartu debat | 30, kartu 79% | 30, kartu maks 560 px | 29, kartu 78% |
+| Wordmark | 18,5 | 20 | 19 |
+
+Tata letak per format:
+
+- **9:16**: seperti contoh acuan. Wordmark tengah atas, hook tengah atas, subtitle bawah tengah, kartu debat di tengah.
+- **16:9**: wordmark di kiri atas. Hook maksimal 2 baris, rata kiri di sepertiga kiri atas atau tengah atas; pilih satu dan konsisten sepanjang episode. Tipografi uraian menempati sepertiga kiri dan subjek plat di kanan, jadi minta itu sejak prompt ("main subject on the right third of the frame"). Subtitle bawah tengah dengan lebar 62%, jangan melebar sampai tepi layar. Kartu debat di tengah, lebar maksimal 560 px.
+- **1:1**: mengikuti 9:16, dengan jarak subtitle dari tepi bawah diperkecil karena ruang vertikal lebih sempit.
+
+Prinsip ganti format: semua posisi elemen dinyatakan relatif terhadap panggung (persen), jadi satu komposisi diganti formatnya cukup dengan mengganti ukuran panggung, tabel ukuran teks, dan kata komposisi pada prompt plat. Logika ketukan tidak ditulis ulang.
 
 ## Alur produksi
 
@@ -43,7 +71,7 @@ Bedakan dari jalur lain:
 Pola prompt plat (Bahasa Inggris memberi hasil terbaik):
 
 ```
-Flat cinematic storybook illustration, vertical 9:16 composition:
+Flat cinematic storybook illustration, [kata komposisi format dari tabel Format] composition:
 [adegan konkret: siapa, di mana, sedang apa], [cahaya/waktu: dusk, blue hour],
 [suasana], rich detailed painterly illustration in the style of a premium
 animated history documentary, no text.
@@ -53,7 +81,7 @@ Pola prompt karakter: deskripsi tokoh lengkap (pakaian + warna + aksesori + ciri
 
 ### 4. Komposisi (satu file index.html)
 Lapisan dari bawah ke atas:
-1. **Plat** `<img>` memenuhi panggung 540x960, `object-fit: cover`.
+1. **Plat** `<img>` memenuhi panggung (ukuran per format, lihat tabel Format), `object-fit: cover`.
 2. **Scrim** atas dan bawah (gradasi gelap transparan) agar teks selalu terbaca di atas plat terang.
 3. **Kanvas partikel** deterministik (kunang-kunang, debu, percik) sebagai fungsi murni dari t.
 4. **Peredup** untuk adegan tipografi (opacity mengikuti jendela adegannya).
@@ -72,9 +100,9 @@ Sistem teks:
 Semua ketukan (hook, chip, uraian, kartu) diturunkan dari batas kalimat narasi, bukan ditebak.
 
 ### 5. Tangkap dan rakit
-- Sajikan folder proyek lewat HTTP lokal, tangkap dengan Puppeteer: untuk tiap bingkai panggil `renderFrame(t)`, tunggu 1x requestAnimationFrame, simpan JPG kualitas 88 pada 540x960. Skrip tangkap WAJIB bisa dilanjutkan (bingkai yang sudah ada dilewati).
+- Sajikan folder proyek lewat HTTP lokal, tangkap dengan Puppeteer: untuk tiap bingkai panggil `renderFrame(t)`, tunggu 1x requestAnimationFrame, simpan JPG kualitas 88 pada ukuran panggung formatnya. Skrip tangkap WAJIB bisa dilanjutkan (bingkai yang sudah ada dilewati).
 - Plat foto/ilustrasi membuat tangkapan ±4x lebih lambat dari komposisi vektor (acuan: 1.590 bingkai ±200 detik). Itu normal, bukan macet.
-- Rakit: naikkan ke 1080x1920 (lanczos + unsharp ringan), H.264. CRF 19 pada plat kaya detail menghasilkan berkas sangat besar (acuan 73 MB per 53 detik); pakai CRF 23 (acuan 36,7 MB) kecuali ada alasan khusus.
+- Rakit: naikkan ke ukuran keluaran formatnya (1080x1920, 1920x1080, atau 1080x1080; lanczos + unsharp ringan), H.264. CRF 19 pada plat kaya detail menghasilkan berkas sangat besar (acuan 73 MB per 53 detik); pakai CRF 23 (acuan 36,7 MB) kecuali ada alasan khusus.
 - Audio: loudnorm dua tahap ke −14 LUFS, TP ≤ −1,5 dBTP. Tahap 1 ukur, tahap 2 terapkan linear dengan nilai terukur, lalu pangkas −0,3 dB. Verifikasi hasil akhir dengan pengukuran ulang.
 
 ### 6. QC dan bersih-bersih
