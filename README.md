@@ -1,3 +1,5 @@
+<img src="logo.png" width="110" align="left" alt="Panggung Plat AI logo">
+
 # Panggung Plat AI
 
 **Turn any story into a cinematic story video** — a production skill for AI agents that builds documentary-class story videos from AI-generated illustration plates, brought to life by a virtual camera. No paid AI video models, no hand-drawn vector art.
